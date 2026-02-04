@@ -1,0 +1,57 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  name      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime
+  posts     Post[]
+  orders    Order[]
+
+  @@index([email])
+}
+
+model Post {
+  id        Int      @id @default(autoincrement())
+  title     String
+  content   String?
+  authorId  Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime
+  author    User     @relation(fields: [authorId], references: [id])
+
+  @@index([title])
+}
+
+model Product {
+  id          Int      @id @default(autoincrement())
+  name        String
+  description String?
+  amountInStock Int
+  price       Float
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime
+  products    Order[]
+
+  @@index([name])
+}
+
+model Order {
+  id         Int      @id @default(autoincrement())
+  productId  Int
+  userId     Int
+  quantity   Int      @default(1)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime
+  product    Product  @relation(fields: [productId], references: [id])
+  user       User     @relation(fields: [userId], references: [id])
+
+  @@index([productId])
+}

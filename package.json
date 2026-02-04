@@ -1,0 +1,39 @@
+{
+  "name": "tutorialnodejs",
+  "version": "1.0.0",
+  "description": "- khoi tao package.json \r npm init -y",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "nodemon --exec tsx src/server.ts",
+    "seed": "tsx src/seed/seeder.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HoVietThang190704/tutorialNodeJS.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/HoVietThang190704/tutorialNodeJS/issues"
+  },
+  "homepage": "https://github.com/HoVietThang190704/tutorialNodeJS#readme",
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.1.0",
+    "@types/pg": "^8.16.0",
+    "nodemon": "^3.1.11",
+    "prisma": "^7.3.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "^7.3.0",
+    "@prisma/client": "^7.3.0",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "pg": "^8.17.2"
+  }
+}
